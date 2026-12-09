@@ -1,4 +1,8 @@
-# Desglose de Tareas — Lista de Tareas CLI en Python (v2)
+# Desglose de Tareas — Lista de Tareas CLI en Python (v3)
+
+## Estado actual
+
+La implementación de T-01 a T-11 está presente en `main.py`; sus casillas describen criterios y no certifican una prueba funcional. La prueba manual de T-12 sigue pendiente. El menú carga tareas de ejemplo en la opción 5 y pregunta si se guardan los cambios al salir.
 
 ---
 
@@ -30,9 +34,9 @@ Crear el archivo `main.py` con el esqueleto del programa e imports necesarios.
 Implementar la función que agrega tareas como diccionarios con `title`, `status` y `created_at`.
 
 **Criterios de aceptación:**
-- [ ] `add_one_task("Mi tarea")` agrega un diccionario: `{"title": "Mi tarea", "status": "pendiente", "created_at": "2026-12-07 10:30:00"}`.
+- [ ] `add_one_task("Mi tarea")` agrega un diccionario con `title`, `status: "pendiente"` y fecha con formato `DD-MM-AAAA HH:MM`.
 - [ ] El estado por defecto es `"pendiente"`.
-- [ ] La fecha se genera automáticamente con `datetime.now().strftime("%Y-%m-%d %H:%M:%S")`.
+- [ ] La fecha se genera automáticamente con `datetime.now().strftime("%d-%m-%Y %H:%M")`.
 - [ ] Se pueden agregar múltiples tareas y todas se conservan en orden.
 - [ ] Los títulos vacíos o compuestos solo por espacios no se agregan.
 
@@ -49,11 +53,11 @@ Implementar la función que agrega tareas como diccionarios con `title`, `status
 Actualizar la función para que muestre el título, estado y fecha de creación de cada tarea.
 
 **Criterios de aceptación:**
-- [ ] Si la lista está vacía, muestra: "No hay tareas pendientes."
+- [ ] Si la lista está vacía, muestra: "No hay tareas creadas."
 - [ ] Si hay tareas, las muestra con el formato:
       ```
-      1. Comprar suministros [pendiente] (2026-12-07 10:30:00)
-      2. Revisar informes [en progreso] (2026-12-07 09:15:00)
+      1. Comprar suministros [pendiente] (07-12-2026 10:30)
+      2. Revisar informes [en progreso] (07-12-2026 09:15)
       ```
 - [ ] La numeración empieza en 1 y es consecutiva.
 
@@ -185,7 +189,7 @@ Al ejecutar la aplicación, que intente cargar automáticamente las tareas guard
 **Criterios de aceptación:**
 - [ ] Dentro de `main()`, antes del menú, se llama a `load_todos()`.
 - [ ] Se muestra un mensaje indicando el resultado de la carga.
-- [ ] La opción manual "Cargar tareas" del menú sigue disponible.
+- [ ] La opción 5 carga tareas de ejemplo; la carga desde CSV se realiza al iniciar.
 
 **Archivos afectados:**
 - `main.py` (modificación)
@@ -207,7 +211,7 @@ Actualizar el menú para incluir las nuevas opciones "Cambiar estado" y "Filtrar
       2. Mostrar tareas
       3. Eliminar tarea
       4. Guardar tareas
-      5. Cargar tareas
+      5. Cargar tareas de ejemplo
       6. Cambiar estado
       7. Filtrar por estado
       8. Salir
@@ -219,10 +223,10 @@ Actualizar el menú para incluir las nuevas opciones "Cambiar estado" y "Filtrar
   - Opción 2 → llama a `print_list()`
   - Opción 3 → solicita número y llama a `delete_task(number)`
   - Opción 4 → llama a `save_todos()`
-  - Opción 5 → llama a `load_todos()`
+      - Opción 5 → carga 10 tareas de ejemplo; las agrega a las existentes si ya hay tareas
   - Opción 6 → solicita número y nuevo estado, llama a `change_status(numero, estado)`
   - Opción 7 → solicita estado, llama a `filter_by_status(estado)`
-  - Opción 8 → muestra "¡Hasta luego!" y termina
+      - Opción 8 → si hay cambios sin guardar, pregunta si se guardan (`S`) o se descartan (`N`); otra respuesta vuelve al menú. Después muestra "¡Hasta luego!"
 - [ ] Valida que la entrada numérica en opciones 3 y 6 sea un entero válido.
 - [ ] Después de cada operación (excepto Salir), el menú se vuelve a mostrar.
 
@@ -235,8 +239,10 @@ Actualizar el menú para incluir las nuevas opciones "Cambiar estado" y "Filtrar
 
 **Fase:** 4 — Menú actualizado y ensamblado final
 
+**Estado:** Pendiente de ejecución manual.
+
 **Objetivo:**
-Verificar que todas las funcionalidades trabajan correctamente de principio a fin.
+Verificar que todas las funcionalidades trabajan correctamente de principio a fin, incluida la carga de ejemplos y la confirmación al salir con cambios sin guardar.
 
 **Criterios de aceptación:**
 - [ ] El programa inicia y carga/notifica el estado del archivo CSV.
@@ -247,7 +253,9 @@ Verificar que todas las funcionalidades trabajan correctamente de principio a fi
 - [ ] Eliminar tarea "completada" funciona correctamente.
 - [ ] Cambiar estado funciona con los 3 valores válidos y rechaza valores inválidos.
 - [ ] Filtrar por estado muestra solo las tareas del estado indicado.
-- [ ] Guardar y cargar conservan los 3 campos correctamente.
+- [ ] Guardar conserva los 3 campos y la carga inicial recupera las tareas guardadas.
+- [ ] La opción 5 agrega las 10 tareas de ejemplo sin reemplazar las existentes.
+- [ ] Al salir con cambios pendientes, guardar (`S`) conserva los datos y descartar (`N`) no los guarda.
 - [ ] Migración de CSV antiguo (1 columna) funciona automáticamente.
 - [ ] Entradas inválidas en menú y operaciones muestran errores apropiados.
 - [ ] El programa termina limpiamente al seleccionar Salir.

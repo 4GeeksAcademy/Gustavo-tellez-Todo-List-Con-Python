@@ -1,4 +1,8 @@
-# Plan de Implementación — Lista de Tareas CLI en Python (v2)
+# Plan de Implementación — Lista de Tareas CLI en Python (v3)
+
+## Estado actual
+
+El núcleo de tareas, la persistencia CSV, los estados y el menú están implementados. La opción 5 carga tareas de ejemplo y la salida solicita confirmación cuando hay cambios sin guardar. La prueba funcional manual final continúa pendiente (ver T-12 en `tasks.md`).
 
 ## Estrategia general
 
@@ -36,8 +40,8 @@ Construiremos la aplicación en **4 fases**, empezando por el núcleo de datos c
 | #  | Tarea                                        | Descripción                                                         | Depende de |
 |----|----------------------------------------------|---------------------------------------------------------------------|------------|
 | 11 | Carga automática al inicio                   | Llamar a `load_todos()` al arrancar `main()`, con mensaje informativo | Tarea 7    |
-| 12 | Actualizar el menú a 8 opciones              | Agregar opciones "Cambiar estado" y "Filtrar por estado", actualizar validación a rango 1-8 | Tarea 11   |
-| 13 | Prueba funcional completa                    | Ejecutar la aplicación y verificar todas las rutas, incluyendo bloqueo de eliminación en progreso | Tarea 12   |
+| 12 | Actualizar el menú a 8 opciones              | Agregar opciones "Cambiar estado" y "Filtrar por estado", cargar ejemplos en la opción 5 y pedir confirmación al salir con cambios pendientes | Tarea 11   |
+| 13 | Prueba funcional completa                    | Ejecutar la aplicación y verificar las rutas, incluido el bloqueo de eliminación, la carga de ejemplos y la confirmación al salir | Tarea 12   |
 
 ---
 

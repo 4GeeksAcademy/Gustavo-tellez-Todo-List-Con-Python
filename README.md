@@ -15,8 +15,10 @@ Ideal para coordinadores operativos que necesitan registrar, consultar, filtrar 
 | **Eliminar tarea** | Elimina una tarea por su número (bloqueado si está `en progreso`) |
 | **Cambiar estado** | Cambia el estado de una tarea a `pendiente`, `en progreso` o `completada` |
 | **Filtrar por estado** | Muestra solo las tareas que coinciden con un estado indicado |
+| **Cargar ejemplos** | Carga 10 tareas de ejemplo; si ya hay tareas, las agrega a la lista existente |
 | **Guardar tareas** | Persiste la lista actual en un archivo `todos.csv` (3 columnas) |
-| **Cargar tareas** | Recupera las tareas guardadas anteriormente |
+| **Carga inicial** | Al iniciar, recupera automáticamente las tareas guardadas en `todos.csv` |
+| **Confirmación al salir** | Si hay cambios sin guardar, permite guardarlos o descartarlos antes de salir |
 | **Estados disponibles** | `pendiente` (por defecto), `en progreso`, `completada` |
 
 ---
@@ -53,7 +55,7 @@ Al iniciar, la aplicación carga automáticamente las tareas guardadas y muestra
 2. Mostrar tareas
 3. Eliminar tarea
 4. Guardar tareas
-5. Cargar tareas
+5. Cargar tareas de ejemplo
 6. Cambiar estado
 7. Filtrar por estado
 8. Salir
@@ -71,9 +73,9 @@ Escriba el número de la opción deseada y presione **Enter**.
 3. **Consultar** — Seleccione la opción `2` para ver la lista completa con estado y fecha.
 4. **Trabajar** — Seleccione la opción `6` para cambiar una tarea a `en progreso` y luego a `completada`.
 5. **Filtrar** — Seleccione la opción `7` para ver solo tareas de un estado específico.
-6. **Eliminar** — Cuando una tarea esté `completada`, seleccione la opción `3` e ingrese su número.
-7. **Guardar** — Seleccione la opción `4` para persistir los cambios en `todos.csv`.
-8. **Salir** — Seleccione la opción `8` para terminar (los cambios no se guardan automáticamente).
+6. **Ejemplos** — Seleccione la opción `5` para cargar 10 tareas de ejemplo. Si la lista ya contiene tareas, los ejemplos se agregan.
+7. **Eliminar** — Cuando una tarea esté `completada`, seleccione la opción `3` e ingrese su número.
+8. **Guardar y salir** — Seleccione la opción `4` para guardar en cualquier momento. Al elegir `8`, si hay cambios sin guardar, puede guardarlos (`S`) o descartarlos (`N`).
 
 ---
 
@@ -100,6 +102,7 @@ Escriba el número de la opción deseada y presione **Enter**.
 | Número no válido al eliminar | Muestra "Error: debe ingresar un número." |
 | Tarea inexistente al eliminar | Muestra "Error: no existe una tarea con ese número." |
 | Eliminar tarea `en progreso` | Muestra mensaje de bloqueo y no la elimina |
+| Salir con cambios sin guardar | Solicita confirmación para guardar (`S`) o descartar (`N`); otra respuesta vuelve al menú |
 | Estado no válido al cambiar/filtrar | Muestra "Estado no válido. Use: pendiente, en progreso, completada." |
 | `todos.csv` no existe | Informa y continúa con lista vacía |
 | `todos.csv` vacío | Informa y continúa con lista vacía |
@@ -118,7 +121,7 @@ Escriba el número de la opción deseada y presione **Enter**.
 | `change_status(number, new_status)` | Cambia el estado de una tarea a `pendiente`, `en progreso` o `completada` |
 | `filter_by_status(status)` | Muestra solo tareas que coinciden con el estado indicado |
 | `save_todos()` | Guarda la lista en `todos.csv` (3 columnas: title, status, created_at) |
-| `load_todos()` | Carga la lista desde `todos.csv` (migra formato antiguo automáticamente) |
+| `load_todos()` | Carga la lista desde `todos.csv` (migra formato antiguo automáticamente); se invoca al iniciar |
 
 ---
 
@@ -126,7 +129,7 @@ Escriba el número de la opción deseada y presione **Enter**.
 
 - El archivo `todos.csv` se guarda en el mismo directorio que `main.py`.
 - No se necesita instalar nada adicional; todo funciona con la librería estándar de Python.
-- Cada tarea es un diccionario con `title`, `status` y `created_at`.
+- Cada tarea es un diccionario con `title`, `status` y `created_at`. La fecha se muestra como `DD-MM-YYYY HH:MM`.
 - Los estados válidos son: `pendiente`, `en progreso`, `completada`.
 - Las tareas en estado `en progreso` no se pueden eliminar; deben cambiarse a `completada` primero.
 - El formato antiguo de CSV (1 columna) se migra automáticamente al cargar.

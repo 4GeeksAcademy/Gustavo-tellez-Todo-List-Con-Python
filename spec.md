@@ -17,7 +17,7 @@ Aplicación de línea de comandos (CLI) para la gestión de tareas pendientes, d
 | **RF-05** | `load_todos()` | Lee `todos.csv` y reconstruye la lista. Migra automáticamente el formato antiguo (1 columna) al nuevo. |
 | **RF-06** | `change_status(number, new_status)` | Cambia el estado de una tarea a `pendiente`, `en progreso` o `completada`. |
 | **RF-07** | `filter_by_status(status)` | Muestra solo las tareas que coinciden con el estado indicado. |
-| **RF-08** | Menú interactivo CLI | Bucle principal con menú numérico de 8 opciones. |
+| **RF-08** | Menú interactivo CLI | Bucle principal con menú numérico de 8 opciones, carga de tareas de ejemplo y confirmación de guardado al salir si hay cambios pendientes. |
 
 ---
 
@@ -31,7 +31,7 @@ La aplicación mostrará un menú interactivo con el siguiente formato:
 2. Mostrar tareas
 3. Eliminar tarea
 4. Guardar tareas
-5. Cargar tareas
+5. Cargar tareas de ejemplo
 6. Cambiar estado
 7. Filtrar por estado
 8. Salir
@@ -53,10 +53,10 @@ Seleccione una opción:
 4. Si selecciona **Mostrar tareas**, se imprime la lista numerada con estado y fecha de creación.
 5. Si selecciona **Eliminar tarea**, se le solicita el número de la tarea. **No se permite eliminar tareas en estado "en progreso".**
 6. Si selecciona **Guardar tareas**, se persiste la lista actual en `todos.csv` con las 3 columnas.
-7. Si selecciona **Cargar tareas**, se recarga la lista desde el archivo CSV.
+7. Si selecciona **Cargar tareas de ejemplo**, agrega 10 tareas de ejemplo a la lista; si está vacía, la inicializa con esos ejemplos.
 8. Si selecciona **Cambiar estado**, se solicita el número de tarea y el nuevo estado (`pendiente`, `en progreso`, `completada`).
 9. Si selecciona **Filtrar por estado**, se solicita un estado y se muestran solo las tareas que coinciden.
-10. Si selecciona **Salir**, el programa termina **sin guardar automáticamente**.
+10. Si selecciona **Salir** con cambios sin guardar, puede guardarlos (`S`) o descartarlos (`N`). Una respuesta distinta vuelve al menú. Sin cambios pendientes, termina directamente. No se guarda automáticamente sin confirmación.
 
 ---
 
@@ -67,7 +67,7 @@ Seleccione una opción:
 | **Archivo** | `todos.csv` en el directorio raíz del proyecto |
 | **Ruta** | Se resuelve de forma consistente usando `pathlib`, independientemente del directorio desde el que se ejecute el programa |
 | **Formato CSV** | Tres columnas: `title`, `status`, `created_at`. Cada fila representa una tarea |
-| **Ejemplo** | `title,status,created_at\nComprar suministros,pendiente,2026-12-07 10:30:00\nRevisar informes,en progreso,2026-12-07 09:15:00` |
+| **Ejemplo** | `title,status,created_at\nComprar suministros,pendiente,07-12-2026 10:30\nRevisar informes,en progreso,07-12-2026 09:15` |
 | **Módulo** | `csv` de la librería estándar de Python |
 
 ---
@@ -85,6 +85,7 @@ Seleccione una opción:
 | `todos.csv` tiene formato antiguo (1 columna) | Migrar automáticamente asignando estado `pendiente` y fecha genérica |
 | `todos.csv` tiene formato incorrecto | Informar del problema y no cargar datos parciales |
 | Entrada no numérica donde se espera un número | Mostrar mensaje de error y solicitar nuevamente el dato |
+| Salir con cambios sin guardar | Preguntar si se guardan (`S`) o se descartan (`N`); con otra respuesta, regresar al menú |
 
 ---
 
@@ -127,7 +128,7 @@ Cada tarea se representa como un diccionario con las siguientes claves:
 |---|---|---|
 | `title` | str | Título descriptivo de la tarea |
 | `status` | str | Estado actual: `pendiente`, `en progreso` o `completada` |
-| `created_at` | str | Fecha y hora de creación (formato `AAAA-MM-DD HH:MM:SS`) |
+| `created_at` | str | Fecha y hora de creación (formato `DD-MM-AAAA HH:MM`) |
 
 Estados válidos:
 
@@ -142,7 +143,7 @@ Estados válidos:
 ### `add_one_task(title)`
 
 - **Parámetros:** `title` (str) — título de la tarea.
-- **Comportamiento:** Agrega una nueva tarea con estado `pendiente` y fecha/hora actual automática.
+- **Comportamiento:** Agrega una nueva tarea con estado `pendiente` y fecha/hora actual automática, con formato `DD-MM-AAAA HH:MM`.
 - **Salida:** No retorna valor. La tarea queda registrada en la lista interna.
 
 ### `print_list()`
